@@ -1,92 +1,298 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apexora QR Catalog</title>
+  <title>بطاقة صنف — Apexora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f6f8fb; --card:#fff; --text:#0f172a; --muted:#64748b; --primary:#0055fe; --border:#e2e8f0; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
-    .wrap { max-width:1100px; margin:0 auto; }
-    .top { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
-    h1 { margin:0; font-size:22px; }
-    .meta { color:var(--muted); font-size:14px; }
-    .controls { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
-    input,select { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:14px; color:var(--text); }
-    input { flex:1; min-width:220px; }
-    .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:auto; }
-    table { width:100%; border-collapse:collapse; font-size:14px; }
-    th,td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
-    th { background:#f8fafc; font-weight:700; position:sticky; top:0; }
-    .code { font-family:ui-monospace,monospace; color:var(--primary); font-weight:600; text-decoration:underline; }
-    .price { font-weight:700; }
-    .single-card { max-width:480px; margin:24px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:0 12px 30px rgba(15,23,42,.08); }
-    .single-card h2 { margin:0 0 6px; font-size:22px; }
-    .sub { color:var(--muted); font-size:14px; margin-bottom:16px; font-family:ui-monospace,monospace; }
-    .kv { display:grid; grid-template-columns:110px 1fr; gap:10px; font-size:15px; margin-bottom:18px; }
-    .kv div:nth-child(odd) { color:var(--muted); }
-    .qr-box { display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px; border:1px dashed var(--border); border-radius:12px; background:#f8fafc; margin-bottom:16px; }
-    .qr-url { font-size:12px; color:var(--muted); word-break:break-all; text-align:center; }
-    .actions { display:flex; gap:8px; flex-wrap:wrap; }
-    button,a.btn { border:1px solid var(--border); background:#fff; color:var(--text); padding:10px 14px; border-radius:10px; font-size:13px; cursor:pointer; font-weight:600; text-decoration:none; }
-    button.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
-    .hidden { display:none !important; }
+    :root {
+      --bg: #f0f9ff;
+      --bg-grad: radial-gradient(circle at top right, #ebf3fc 0%, #f0f9ff 48%, #f8fafc 100%);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0055fe;
+      --accent: #3d8bff;
+      --border: #e2e8f0;
+      --soft: #f8fafc;
+      --shadow: 0 24px 60px -15px rgba(0, 85, 254, 0.14), 0 8px 20px -8px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #111c36 0%, #0b1120 60%);
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3d8bff;
+      --accent: #60a5fa;
+      --border: #1e293b;
+      --soft: #0f172a;
+      --shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Readex Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      padding: 20px;
+    }
+    .hidden { display: none !important; }
+
+    /* كارت الصنف الاحترافي (وضع QR) */
+    .qr-shell {
+      min-height: calc(100vh - 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .card-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 22px 24px 26px;
+      position: relative;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .theme-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .item-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+    .item-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .card-body { padding: 22px 24px 24px; }
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .price-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .price-val { font-size: 26px; font-weight: 700; color: var(--primary); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .meta-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .meta-k { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .meta-v { font-size: 14px; font-weight: 600; }
+    .qr-panel {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 18px;
+      background: var(--soft);
+    }
+    .qr-panel img {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .qr-note-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .qr-note-sub { font-size: 11px; color: var(--muted); word-break: break-all; }
+    .actions { display: flex; gap: 10px; }
+    .btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .toast {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--primary);
+      min-height: 18px;
+    }
+
+    /* وضع الكتالوج (فقط عند فتح الرابط بدون ?code=) */
+    .catalog-wrap { max-width: 1080px; margin: 0 auto; }
+    .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .cat-head h1 { margin: 0; font-size: 20px; }
+    .cat-sub { color: var(--muted); font-size: 13px; }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .search-row input, .search-row select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 14px;
+    }
+    .search-row input { flex: 1; min-width: 220px; }
+    .tbl-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th { background: var(--soft); font-weight: 600; }
+    a.code-link { color: var(--primary); font-weight: 600; text-decoration: none; font-family: ui-monospace, monospace; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div id="catalogView">
-      <div class="top"><div><h1>كتالوج Apexora QR</h1><div class="meta" id="stats">جاري التحميل...</div></div></div>
-      <div class="controls">
-        <input id="q" type="search" placeholder="ابحث بالكود أو اسم الصنف..." />
-        <select id="cat"><option value="">كل الفئات</option></select>
+  <!-- عرض الصنف فقط (QR) -->
+  <div id="qrShell" class="qr-shell hidden">
+    <article class="product-card">
+      <div class="card-hero">
+        <div class="hero-top">
+          <div class="store-badge" id="storeName">جاري التحميل...</div>
+          <button class="theme-btn" type="button" onclick="toggleTheme()">الوضع</button>
+        </div>
+        <div class="item-code" id="pCode"></div>
+        <h1 class="item-title" id="pName">جاري تحميل بيانات الصنف...</h1>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>الكود</th><th>الصنف</th><th>الفئة</th><th>الوحدة</th><th>السعر</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
+      <div class="card-body">
+        <div class="price-box">
+          <span class="price-label">السعر</span>
+          <span class="price-val" id="pPrice">—</span>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-k">الفئة</div>
+            <div class="meta-v" id="pCat">—</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-k">الوحدة</div>
+            <div class="meta-v" id="pUnit">—</div>
+          </div>
+        </div>
+        <div class="qr-panel" id="qrPanel">
+          <img id="qrImg" alt="QR" />
+          <div>
+            <div class="qr-note-title">رمز الوصول السريع</div>
+            <div class="qr-note-sub" id="qrUrl"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="copyBtn" type="button" onclick="copyLink()">نسخ الرابط</button>
+          <button class="btn" id="dlBtn" type="button" onclick="downloadQr()">حفظ QR</button>
+          <button class="btn" type="button" onclick="window.print()">طباعة</button>
+        </div>
+        <div class="toast" id="toast"></div>
       </div>
-    </div>
+    </article>
+  </div>
 
-    <div id="singleView" class="single-card hidden">
-      <h2 id="sName">الصنف</h2>
-      <div class="sub" id="sCode"></div>
-      <div class="kv">
-        <div>الفئة</div><div id="sCat"></div>
-        <div>الوحدة</div><div id="sUnit"></div>
-        <div>السعر</div><div id="sPrice" class="price"></div>
+  <!-- عرض الكتالوج الكامل فقط عندما لا يوجد ?code= -->
+  <div id="catalogShell" class="catalog-wrap hidden">
+    <div class="cat-head">
+      <div>
+        <h1 id="catStoreTitle">كتالوج الأصناف</h1>
+        <div class="cat-sub" id="catStats">جاري التحميل...</div>
       </div>
-      <div class="qr-box" id="sQrBox">
-        <img id="sQr" alt="QR Code" width="190" height="190" />
-        <div class="qr-url" id="sUrl"></div>
-      </div>
-      <div class="actions">
-        <button class="primary" id="copyBtn" onclick="copyUrl()">نسخ رابط QR</button>
-        <button id="dlBtn" onclick="downloadQr()">تحميل QR</button>
-        <a class="btn" href="./">عرض كل الكتالوج</a>
-      </div>
+      <button class="btn" type="button" onclick="toggleTheme()">تبديل المظهر</button>
+    </div>
+    <div class="search-row">
+      <input id="q" type="search" placeholder="ابحث بالكود أو اسم الصنف..." />
+      <select id="cat"><option value="">كل الفئات</option></select>
+    </div>
+    <div class="tbl-card">
+      <table>
+        <thead>
+          <tr><th>الكود</th><th>الصنف</th><th>الفئة</th><th>الوحدة</th><th>السعر</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    const qEl = document.getElementById('q');
-    const catEl = document.getElementById('cat');
-    const rowsEl = document.getElementById('rows');
-    const statsEl = document.getElementById('stats');
-    const catalogView = document.getElementById('catalogView');
-    const singleView = document.getElementById('singleView');
-    const sQrBox = document.getElementById('sQrBox');
-    const copyBtn = document.getElementById('copyBtn');
-    const dlBtn = document.getElementById('dlBtn');
-    let items = [];
-    let currentItem = null;
+    const PROGRAMSITTING_FALLBACK = 'Apexora Store'; // يُستبدل تلقائيًا من catalog.json إن وُجد
+
+    const savedTheme = localStorage.getItem('apx_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('apx_theme', next);
+    }
+
+    function extractStoreName(data) {
+      const ps = data.PROGRAMSITTING || data.program_sitting || data.programSitting || data.store || data.settings;
+      if (typeof ps === 'string' && ps.trim()) return ps.trim();
+      if (ps && typeof ps === 'object') {
+        return (ps.store_name || ps.ShopName || ps.CompanyName || ps.Name || ps.name || '').toString().trim() || PROGRAMSITTING_FALLBACK;
+      }
+      return (data.store_name || PROGRAMSITTING_FALLBACK).toString().trim();
+    }
 
     function normalizeCode(raw) {
-      const str = decodeURIComponent(String(raw || '')).trim();
-      const m = str.match(/APXQR-\d+/i);
-      return m ? m[0].toUpperCase() : str;
+      const decoded = decodeURIComponent(String(raw || '')).trim();
+      const match = decoded.match(/APXQR-\d+/i);
+      return match ? match[0].toUpperCase() : decoded;
     }
 
     function itemUrl(code) {
@@ -95,104 +301,133 @@
       return u.toString();
     }
 
-    function qrImgUrl(targetUrl) {
-      return 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=' + encodeURIComponent(targetUrl);
+    function qrSrc(url) {
+      return 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=' + encodeURIComponent(url);
     }
 
-    function showSingle(rawCode) {
-      const code = normalizeCode(rawCode);
-      const it = items.find(x => String(x.qr_code || '').toUpperCase() === code.toUpperCase());
-      catalogView.classList.add('hidden');
-      singleView.classList.remove('hidden');
+    let currentItem = null;
+    let storeName = PROGRAMSITTING_FALLBACK;
 
-      if (!it) {
-        currentItem = null;
-        document.getElementById('sName').textContent = 'الصنف غير موجود';
-        document.getElementById('sCode').textContent = code;
-        document.getElementById('sCat').textContent = '-';
-        document.getElementById('sUnit').textContent = '-';
-        document.getElementById('sPrice').textContent = '-';
-        sQrBox.classList.add('hidden');
-        copyBtn.classList.add('hidden');
-        dlBtn.classList.add('hidden');
-        return;
-      }
-
-      currentItem = it;
-      const url = itemUrl(it.qr_code);
-      document.getElementById('sName').textContent = it.name || '';
-      document.getElementById('sCode').textContent = it.qr_code || '';
-      document.getElementById('sCat').textContent = it.category || '-';
-      document.getElementById('sUnit').textContent = it.unit || '-';
-      document.getElementById('sPrice').textContent = Number(it.price || 0).toFixed(2);
-      sQrBox.classList.remove('hidden');
-      copyBtn.classList.remove('hidden');
-      dlBtn.classList.remove('hidden');
-
-      const img = document.getElementById('sQr');
-      img.onerror = () => { sQrBox.classList.add('hidden'); };
-      img.src = qrImgUrl(url);
-      document.getElementById('sUrl').textContent = url;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (el) el.textContent = msg;
     }
 
-    function copyUrl() {
+    function copyLink() {
       if (!currentItem) return;
       navigator.clipboard?.writeText(itemUrl(currentItem.qr_code));
+      showToast('تم نسخ رابط الصنف');
     }
 
     async function downloadQr() {
       if (!currentItem) return;
-      const r = await fetch(qrImgUrl(itemUrl(currentItem.qr_code)));
-      const b = await r.blob();
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(b);
-      a.download = `${currentItem.qr_code}.png`;
-      a.click();
-      URL.revokeObjectURL(a.href);
+      try {
+        const res = await fetch(qrSrc(itemUrl(currentItem.qr_code)));
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${currentItem.qr_code}.png`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('تم حفظ صورة QR');
+      } catch {
+        showToast('تعذر تحميل الصورة مباشرة');
+      }
     }
 
-    function render() {
-      const q = qEl.value.trim().toLowerCase();
-      const cat = catEl.value;
-      const f = items.filter(it =>
-        (!cat || it.category === cat) &&
-        (!q || String(it.qr_code || '').toLowerCase().includes(q) || String(it.name || '').toLowerCase().includes(q))
-      );
-      statsEl.textContent = `المعروض: ${f.length} من أصل ${items.length} صنف`;
-      rowsEl.innerHTML = f.map(it => `
-        <tr>
-          <td><a class="code" href="?code=${encodeURIComponent(it.qr_code || '')}">${it.qr_code || ''}</a></td>
-          <td>${it.name || ''}</td>
-          <td>${it.category || ''}</td>
-          <td>${it.unit || '-'}</td>
-          <td class="price">${Number(it.price || 0).toFixed(2)}</td>
-        </tr>
-      `).join('');
+    function renderSingle(items, rawCode) {
+      document.getElementById('qrShell').classList.remove('hidden');
+      document.getElementById('storeName').textContent = storeName;
+
+      const code = normalizeCode(rawCode);
+      const item = items.find(x => String(x.qr_code || '').toUpperCase() === code.toUpperCase());
+
+      if (!item) {
+        document.getElementById('pCode').textContent = code || 'غير محدد';
+        document.getElementById('pName').textContent = 'الصنف غير موجود';
+        document.getElementById('pPrice').textContent = '—';
+        document.getElementById('qrPanel').classList.add('hidden');
+        document.getElementById('copyBtn').classList.add('hidden');
+        document.getElementById('dlBtn').classList.add('hidden');
+        return;
+      }
+
+      currentItem = item;
+      const url = itemUrl(item.qr_code);
+      const currency = (item.currency || 'ج.م').toString();
+
+      document.getElementById('pCode').textContent = item.qr_code;
+      document.getElementById('pName').textContent = item.name || 'بدون اسم';
+      document.getElementById('pPrice').textContent = `${Number(item.price || 0).toFixed(2)} ${currency}`;
+      document.getElementById('pCat').textContent = item.category || '—';
+      document.getElementById('pUnit').textContent = item.unit || '—';
+      document.getElementById('qrUrl').textContent = url;
+
+      const img = document.getElementById('qrImg');
+      img.onerror = () => document.getElementById('qrPanel').classList.add('hidden');
+      img.src = qrSrc(url);
+      document.title = `${item.name} — ${storeName}`;
+    }
+
+    function renderCatalog(items) {
+      document.getElementById('catalogShell').classList.remove('hidden');
+      document.getElementById('catStoreTitle').textContent = storeName;
+
+      const qEl = document.getElementById('q');
+      const catEl = document.getElementById('cat');
+      const rowsEl = document.getElementById('rows');
+      const statsEl = document.getElementById('catStats');
+
+      const cats = [...new Set(items.map(i => i.category).filter(Boolean))].sort();
+      cats.forEach(c => {
+        const o = document.createElement('option');
+        o.value = c;
+        o.textContent = c;
+        catEl.appendChild(o);
+      });
+
+      function draw() {
+        const q = qEl.value.trim().toLowerCase();
+        const cat = catEl.value;
+        const list = items.filter(it =>
+          (!cat || it.category === cat) &&
+          (!q || String(it.qr_code || '').toLowerCase().includes(q) || String(it.name || '').toLowerCase().includes(q))
+        );
+        statsEl.textContent = `عرض ${list.length} من ${items.length} صنف`;
+        rowsEl.innerHTML = list.map(it => `
+          <tr>
+            <td><a class="code-link" href="?code=${encodeURIComponent(it.qr_code || '')}">${it.qr_code || ''}</a></td>
+            <td>${it.name || ''}</td>
+            <td>${it.category || ''}</td>
+            <td>${it.unit || '—'}</td>
+            <td>${Number(it.price || 0).toFixed(2)}</td>
+          </tr>
+        `).join('');
+      }
+
+      qEl.addEventListener('input', draw);
+      catEl.addEventListener('change', draw);
+      draw();
     }
 
     fetch('./catalog.json', { cache: 'no-store' })
       .then(r => r.json())
-      .then(d => {
-        items = Array.isArray(d.items) ? d.items : [];
+      .then(data => {
+        storeName = extractStoreName(data);
+        const items = Array.isArray(data.items) ? data.items : [];
         const rawCode = new URLSearchParams(window.location.search).get('code');
         if (rawCode) {
-          showSingle(rawCode);
-          return;
+          renderSingle(items, rawCode);
+        } else {
+          renderCatalog(items);
         }
-        [...new Set(items.map(i => i.category).filter(Boolean))].sort().forEach(c => {
-          const o = document.createElement('option');
-          o.value = c;
-          o.textContent = c;
-          catEl.appendChild(o);
-        });
-        render();
       })
       .catch(() => {
-        statsEl.textContent = 'تعذر تحميل catalog.json';
+        document.getElementById('qrShell').classList.remove('hidden');
+        document.getElementById('storeName').textContent = PROGRAMSITTING_FALLBACK;
+        document.getElementById('pName').textContent = 'تعذر تحميل بيانات الصنف';
+        document.getElementById('qrPanel').classList.add('hidden');
       });
-
-    qEl.addEventListener('input', render);
-    catEl.addEventListener('change', render);
   </script>
 </body>
 </html>
