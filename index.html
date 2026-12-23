@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg: #eef4fb;
-      --mesh: radial-gradient(900px circle at 92% -10%, rgba(0, 85, 254, 0.16), transparent 55%),
-              radial-gradient(700px circle at 8% 105%, rgba(61, 139, 255, 0.14), transparent 55%),
+      --mesh: radial-gradient(950px circle at 92% -10%, rgba(0, 85, 254, 0.18), transparent 55%),
+              radial-gradient(750px circle at 8% 105%, rgba(61, 139, 255, 0.16), transparent 55%),
               #f4f8fd;
       --card: rgba(255, 255, 255, 0.94);
       --card-solid: #ffffff;
@@ -22,13 +22,25 @@
       --primary-soft: rgba(0, 85, 254, 0.08);
       --border: rgba(15, 23, 42, 0.09);
       --surface: #f8fafc;
-      --shadow: 0 30px 70px -20px rgba(0, 85, 254, 0.22), 0 10px 28px -12px rgba(15, 23, 42, 0.08);
+      --shadow: 0 32px 76px -22px rgba(0, 85, 254, 0.24), 0 12px 30px -14px rgba(15, 23, 42, 0.09);
       --ring: 0 0 0 4px rgba(0, 85, 254, 0.14);
+
+      --ok-bg: rgba(22, 163, 74, 0.12);
+      --ok-fg: #15803d;
+      --ok-bd: rgba(22, 163, 74, 0.28);
+
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-fg: #b45309;
+      --warn-bd: rgba(217, 119, 6, 0.30);
+
+      --out-bg: rgba(220, 38, 38, 0.12);
+      --out-fg: #b91c1c;
+      --out-bd: rgba(220, 38, 38, 0.28);
     }
     html[data-theme="dark"] {
       --bg: #070c18;
-      --mesh: radial-gradient(900px circle at 92% -10%, rgba(61, 139, 255, 0.22), transparent 55%),
-              radial-gradient(700px circle at 8% 105%, rgba(0, 85, 254, 0.16), transparent 55%),
+      --mesh: radial-gradient(950px circle at 92% -10%, rgba(61, 139, 255, 0.24), transparent 55%),
+              radial-gradient(750px circle at 8% 105%, rgba(0, 85, 254, 0.16), transparent 55%),
               #070c18;
       --card: rgba(15, 23, 42, 0.92);
       --card-solid: #0f172a;
@@ -39,8 +51,20 @@
       --primary-soft: rgba(61, 139, 255, 0.14);
       --border: rgba(148, 163, 184, 0.16);
       --surface: #131e33;
-      --shadow: 0 30px 75px -20px rgba(0, 0, 0, 0.7);
+      --shadow: 0 32px 80px -22px rgba(0, 0, 0, 0.72);
       --ring: 0 0 0 4px rgba(61, 139, 255, 0.22);
+
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-fg: #86efac;
+      --ok-bd: rgba(34, 197, 94, 0.32);
+
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-fg: #fcd34d;
+      --warn-bd: rgba(245, 158, 11, 0.34);
+
+      --out-bg: rgba(248, 113, 113, 0.16);
+      --out-fg: #fca5a5;
+      --out-bd: rgba(248, 113, 113, 0.32);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
@@ -53,7 +77,7 @@
     }
     .hidden { display: none !important; }
 
-    /* وضع QR: بطاقة صنف واحدة فقط */
+    /* وضع QR: بطاقة صنف واحدة */
     .qr-stage {
       min-height: calc(100vh - 48px);
       display: flex;
@@ -62,7 +86,7 @@
     }
     .card {
       width: 100%;
-      max-width: 470px;
+      max-width: 480px;
       background: var(--card);
       backdrop-filter: blur(18px);
       border: 1px solid var(--border);
@@ -79,7 +103,7 @@
       position: relative;
       padding: 22px 24px 26px;
       color: #fff;
-      background: linear-gradient(135deg, #003ec7 0%, var(--primary) 52%, var(--primary-2) 100%);
+      background: linear-gradient(135deg, #003ec7 0%, var(--primary) 54%, var(--primary-2) 100%);
     }
     .hero::after {
       content: "";
@@ -106,7 +130,6 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.1px;
     }
     .store-dot {
       width: 8px;
@@ -120,7 +143,7 @@
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 500;
       font-family: inherit;
@@ -128,15 +151,39 @@
       transition: background 0.2s ease;
     }
     .icon-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
     .code-tag {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.22);
-      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.24);
     }
+    .stock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .stock-badge.is-ok { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .stock-badge.is-warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .stock-badge.is-out { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .stock-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
     .title {
       margin: 0;
       font-size: 22px;
@@ -150,11 +197,11 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface);
-      max-height: 210px;
+      max-height: 220px;
     }
     .thumb-wrap img {
       width: 100%;
-      height: 210px;
+      height: 220px;
       object-fit: cover;
       display: block;
     }
@@ -167,7 +214,7 @@
       border-radius: 18px;
       background: var(--primary-soft);
       border: 1px solid rgba(0, 85, 254, 0.16);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .price-lbl { font-size: 13px; color: var(--muted); font-weight: 500; }
     .price-num {
@@ -177,6 +224,32 @@
       line-height: 1.1;
     }
     .price-cur { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+
+    .tiers-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tier-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tier-btn:hover { border-color: var(--primary); }
+    .tier-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -191,6 +264,7 @@
     }
     .spec-k { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
     .spec-v { font-size: 14px; font-weight: 600; word-break: break-word; }
+
     .note-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -199,9 +273,10 @@
       margin-bottom: 16px;
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .note-box strong { color: var(--text); font-weight: 600; }
+
     .qr-footer {
       display: flex;
       align-items: center;
@@ -265,8 +340,8 @@
       font-weight: 500;
     }
 
-    /* وضع الكتالوج (فقط عند فتح الصفحة بدون ?code=) */
-    .catalog { max-width: 1100px; margin: 0 auto; }
+    /* وضع الكتالوج */
+    .catalog { max-width: 1140px; margin: 0 auto; }
     .cat-top {
       display: flex;
       justify-content: space-between;
@@ -300,9 +375,22 @@
     th { background: var(--surface); font-weight: 600; }
     a.code-link { color: var(--primary); font-weight: 600; text-decoration: none; font-family: ui-monospace, monospace; }
 
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-status.is-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+    .pill-status.is-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+    .pill-status.is-out { background: var(--out-bg); color: var(--out-fg); border-color: var(--out-bd); }
+
     @media print {
       body { background: #fff; padding: 0; }
-      .icon-btn, .actions, .status-msg { display: none !important; }
+      .icon-btn, .actions, .status-msg, .tiers-wrap { display: none !important; }
       .card { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; }
     }
   </style>
@@ -319,7 +407,13 @@
             </div>
             <button class="icon-btn" type="button" onclick="toggleTheme()">مظهر</button>
           </div>
-          <div class="code-tag" id="pCode">—</div>
+          <div class="hero-meta">
+            <div class="code-tag" id="pCode">—</div>
+            <div class="stock-badge hidden" id="pStockBadge">
+              <span class="stock-dot"></span>
+              <span id="pStockText">—</span>
+            </div>
+          </div>
           <h1 class="title" id="pName">جاري تحميل بيانات الصنف...</h1>
         </div>
       </header>
@@ -336,6 +430,8 @@
             <span class="price-cur" id="pCur"></span>
           </div>
         </div>
+
+        <div class="tiers-wrap hidden" id="tiersWrap" aria-label="وحدات وأسعار الصنف"></div>
 
         <div class="grid-2">
           <div class="spec">
@@ -379,11 +475,17 @@
     <div class="filters">
       <input id="q" type="search" placeholder="ابحث بالكود أو اسم الصنف..." />
       <select id="cat"><option value="">كل الفئات</option></select>
+      <select id="stockFilter">
+        <option value="">كل الحالات</option>
+        <option value="ok">متوفر</option>
+        <option value="warn">أوشك على الانتهاء</option>
+        <option value="out">نفذ</option>
+      </select>
     </div>
     <div class="tbl-wrap">
       <table>
         <thead>
-          <tr><th>الكود</th><th>الصنف</th><th>الفئة</th><th>الوحدة</th><th>السعر</th></tr>
+          <tr><th>الكود</th><th>الصنف</th><th>الحالة</th><th>الفئة</th><th>الوحدة</th><th>السعر</th></tr>
         </thead>
         <tbody id="rows"></tbody>
       </table>
@@ -399,6 +501,14 @@
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('apx_theme', next);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function normalizeCode(raw) {
@@ -428,7 +538,21 @@
       return (item?.currency || ps?.currency || data.currency || 'ج.م').toString().trim();
     }
 
-    // رسم QR مبسط وموثوق على Canvas (بديل محلي بدون كسر صور)
+    function resolveStockMeta(item) {
+      const raw = String(item?.stock_status || item?.StockStatus || '').trim();
+      const norm = raw.toLowerCase();
+      if (norm.includes('نفذ') || norm.includes('out') || norm.includes('empty')) {
+        return { kind: 'out', label: raw || 'نفذ' };
+      }
+      if (norm.includes('أوشك') || norm.includes('اوشك') || norm.includes('low') || norm.includes('warn')) {
+        return { kind: 'warn', label: raw || 'أوشك على الانتهاء' };
+      }
+      if (raw) {
+        return { kind: 'ok', label: raw };
+      }
+      return { kind: 'ok', label: 'متوفر' };
+    }
+
     function renderQrCanvas(text) {
       const wrap = document.getElementById('qrCanvasWrap');
       wrap.innerHTML = '';
@@ -437,7 +561,6 @@
       canvas.height = 140;
       const ctx = canvas.getContext('2d');
 
-      // مولد نمط Matrix ثابت مرتبط بالنص كمعاينة محلية + fallback لـ QR API عند الحفظ
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, 140, 140);
       const size = 21;
@@ -518,6 +641,12 @@
       }
     }
 
+    function applyPriceSelection(price, unit, currency) {
+      document.getElementById('pPrice').textContent = Number(price || 0).toFixed(2);
+      document.getElementById('pCur').textContent = currency;
+      document.getElementById('pUnit').textContent = unit || '—';
+    }
+
     function renderSingle(data, rawCode) {
       document.getElementById('qrStage').classList.remove('hidden');
       const storeName = extractStore(data);
@@ -531,6 +660,8 @@
         document.getElementById('pCode').textContent = code || 'غير محدد';
         document.getElementById('pName').textContent = 'الصنف غير موجود';
         document.getElementById('pPrice').textContent = '—';
+        document.getElementById('pStockBadge').classList.add('hidden');
+        document.getElementById('tiersWrap').classList.add('hidden');
         document.getElementById('qrFooter').classList.add('hidden');
         document.getElementById('copyBtn').classList.add('hidden');
         document.getElementById('dlBtn').classList.add('hidden');
@@ -541,29 +672,62 @@
       currentItem = item;
       currentUrl = itemUrl(item.qr_code);
       const currency = extractCurrency(data, item);
+      const stockMeta = resolveStockMeta(item);
 
       document.getElementById('pCode').textContent = item.qr_code;
       document.getElementById('pName').textContent = item.name || 'بدون اسم';
-      document.getElementById('pPrice').textContent = Number(item.price || 0).toFixed(2);
-      document.getElementById('pCur').textContent = currency;
       document.getElementById('pCat').textContent = item.category || '—';
-      document.getElementById('pUnit').textContent = item.unit || '—';
       document.getElementById('qrUrl').textContent = currentUrl;
       document.title = `${item.name} — ${storeName}`;
 
-      const extra = [item.colors ? `الألوان: ${item.colors}` : '', item.note ? `ملاحظات: ${item.note}` : ''].filter(Boolean);
-      const noteBox = document.getElementById('noteBox');
-      if (extra.length) {
-        noteBox.innerHTML = extra.map(x => `<div><strong>•</strong> ${x}</div>`).join('');
-        noteBox.classList.remove('hidden');
+      const badgeEl = document.getElementById('pStockBadge');
+      const badgeText = document.getElementById('pStockText');
+      badgeEl.classList.remove('hidden', 'is-ok', 'is-warn', 'is-out');
+      badgeEl.classList.add(`is-${stockMeta.kind}`);
+      badgeText.textContent = stockMeta.label;
+
+      const tiers = Array.isArray(item.prices) ? item.prices.filter(t => t && (t.unit || t.price !== undefined)) : [];
+      const tiersWrap = document.getElementById('tiersWrap');
+      tiersWrap.innerHTML = '';
+
+      if (tiers.length > 1) {
+        tiersWrap.classList.remove('hidden');
+        tiers.forEach((t, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tier-btn' + (idx === 0 ? ' active' : '');
+          const tCur = (t.currency || currency);
+          btn.textContent = `${t.unit || 'وحدة'} — ${Number(t.price || 0).toFixed(2)} ${tCur}`;
+          btn.addEventListener('click', () => {
+            tiersWrap.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyPriceSelection(t.price, t.unit || item.unit, tCur);
+          });
+          tiersWrap.appendChild(btn);
+        });
+        applyPriceSelection(tiers[0].price, tiers[0].unit || item.unit, tiers[0].currency || currency);
+      } else {
+        tiersWrap.classList.add('hidden');
+        applyPriceSelection(item.price, item.unit, currency);
       }
 
+      const extra = [
+        `الحالة: ${stockMeta.label}`,
+        item.colors ? `الألوان: ${item.colors}` : '',
+        item.note ? `ملاحظات: ${item.note}` : ''
+      ].filter(Boolean);
+      const noteBox = document.getElementById('noteBox');
+      noteBox.innerHTML = extra.map(x => `<div><strong>•</strong> ${escapeHtml(x)}</div>`).join('');
+      noteBox.classList.remove('hidden');
+
+      const wrap = document.getElementById('thumbWrap');
+      const img = document.getElementById('pImg');
       if (item.image_url) {
-        const img = document.getElementById('pImg');
-        const wrap = document.getElementById('thumbWrap');
         img.onload = () => wrap.classList.remove('hidden');
         img.onerror = () => wrap.classList.add('hidden');
         img.src = item.image_url;
+      } else {
+        wrap.classList.add('hidden');
       }
 
       renderQrCanvas(currentUrl);
@@ -577,6 +741,7 @@
 
       const qEl = document.getElementById('q');
       const catEl = document.getElementById('cat');
+      const stockEl = document.getElementById('stockFilter');
       const rowsEl = document.getElementById('rows');
       const statsEl = document.getElementById('catStats');
 
@@ -590,24 +755,32 @@
       function draw() {
         const q = qEl.value.trim().toLowerCase();
         const cat = catEl.value;
-        const list = items.filter(it =>
-          (!cat || it.category === cat) &&
-          (!q || String(it.qr_code || '').toLowerCase().includes(q) || String(it.name || '').toLowerCase().includes(q))
-        );
+        const st = stockEl.value;
+        const list = items.filter(it => {
+          const meta = resolveStockMeta(it);
+          return (!cat || it.category === cat) &&
+                 (!st || meta.kind === st) &&
+                 (!q || String(it.qr_code || '').toLowerCase().includes(q) || String(it.name || '').toLowerCase().includes(q));
+        });
         statsEl.textContent = `عرض ${list.length} من ${items.length} صنف`;
-        rowsEl.innerHTML = list.map(it => `
-          <tr>
-            <td><a class="code-link" href="?code=${encodeURIComponent(it.qr_code || '')}">${it.qr_code || ''}</a></td>
-            <td>${it.name || ''}</td>
-            <td>${it.category || ''}</td>
-            <td>${it.unit || '—'}</td>
-            <td>${Number(it.price || 0).toFixed(2)}</td>
-          </tr>
-        `).join('');
+        rowsEl.innerHTML = list.map(it => {
+          const meta = resolveStockMeta(it);
+          return `
+            <tr>
+              <td><a class="code-link" href="?code=${encodeURIComponent(it.qr_code || '')}">${escapeHtml(it.qr_code || '')}</a></td>
+              <td>${escapeHtml(it.name || '')}</td>
+              <td><span class="pill-status is-${meta.kind}">${escapeHtml(meta.label)}</span></td>
+              <td>${escapeHtml(it.category || '')}</td>
+              <td>${escapeHtml(it.unit || '—')}</td>
+              <td>${Number(it.price || 0).toFixed(2)}</td>
+            </tr>
+          `;
+        }).join('');
       }
 
       qEl.addEventListener('input', draw);
       catEl.addEventListener('change', draw);
+      stockEl.addEventListener('change', draw);
       draw();
     }
 
