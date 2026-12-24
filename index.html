@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <main id="qrStage" class="qr-stage hidden">
@@ -64,7 +64,7 @@
         <div class="note-box hidden" id="noteBox"></div>
         <div class="note-box hidden" id="singleContact"></div>
 
-        <div class="qr-footer" id="qrFooter">
+        <div class="qr-footer owner-only flex-row" id="qrFooter">
           <div class="qr-frame" id="qrCanvasWrap"></div>
           <div>
             <div class="qr-meta-t">رمز فتح الصنف مباشرة</div>
@@ -72,14 +72,15 @@
           </div>
         </div>
 
-        <div class="actions">
+        <div class="actions" id="customerActions">
+          <a class="btn whatsapp hidden" id="waOrderBtn" target="_blank" rel="noopener">اطلب عبر واتساب</a>
           <button class="btn primary" id="copyBtn" type="button" onclick="copyLink()">نسخ الرابط</button>
-          <button class="btn" id="dlBtn" type="button" onclick="downloadQr()">حفظ QR</button>
-          <button class="btn" type="button" onclick="window.print()">طباعة</button>
+          <button class="btn owner-only" id="dlBtn" type="button" onclick="downloadQr()">حفظ QR</button>
+          <button class="btn owner-only" type="button" onclick="window.print()">طباعة</button>
         </div>
         <div class="status-msg" id="statusMsg"></div>
 
-        <footer class="dev-footer compact" aria-label="عن المطور">
+        <footer class="dev-footer compact owner-only" aria-label="عن المطور">
           <div class="dev-meta">
             <span class="dev-badge">عن المطور • Apexora ERP</span>
             <span class="dev-name">محمد عبد الناصر عبد المنعم</span>
@@ -106,13 +107,13 @@
       </div>
       <div class="cat-actions">
         <button class="btn" id="ownerToggleBtn" type="button" onclick="toggleOwnerMode()">أدوات صاحب المحل</button>
-        <button class="btn hidden" id="copyCatalogBtn" type="button" onclick="copyCatalogUrl()">نسخ رابط المتجر</button>
-        <button class="btn hidden" id="qrCatalogBtn" type="button" onclick="openCatalogQrModal()">QR المتجر</button>
+        <button class="btn hidden owner-only" id="copyCatalogBtn" type="button" onclick="copyCatalogUrl()">نسخ رابط المتجر</button>
+        <button class="btn hidden owner-only" id="qrCatalogBtn" type="button" onclick="openCatalogQrModal()">QR المتجر</button>
         <button class="btn" type="button" onclick="toggleTheme()">تبديل المظهر</button>
       </div>
     </div>
 
-    <section class="stats-grid">
+    <section class="stats-grid owner-only grid-row" id="ownerStats">
       <div class="stat-card"><div class="stat-lbl">إجمالي المنتجات</div><div class="stat-val" id="stTotal">0</div></div>
       <div class="stat-card"><div class="stat-lbl">متوفر</div><div class="stat-val" id="stOk" style="color:var(--ok-fg);">0</div></div>
       <div class="stat-card"><div class="stat-lbl">أوشك على الانتهاء</div><div class="stat-val" id="stWarn" style="color:var(--warn-fg);">0</div></div>
@@ -134,7 +135,7 @@
 
     <section id="productsGrid" class="products-grid"></section>
 
-    <footer class="dev-footer" aria-label="عن المطور">
+    <footer class="dev-footer owner-only" aria-label="عن المطور">
       <div class="dev-meta">
         <span class="dev-badge">عن المطور • Apexora ERP</span>
         <span class="dev-name">محمد عبد الناصر عبد المنعم</span>
@@ -175,6 +176,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     let ownerMode = urlParams.get('owner') === '1' || localStorage.getItem('apx_owner') === '1';
     let catalogItems = [];
+    let storeDataCache = null;
     let modalTargetUrl = '';
     let modalFileName = 'apexora-qr.png';
 
@@ -193,14 +195,18 @@
     }
 
     function syncOwnerUI() {
+      document.body.classList.toggle('owner-mode', ownerMode);
+      document.documentElement.setAttribute('data-owner', ownerMode ? '1' : '0');
+
       const btn = document.getElementById('ownerToggleBtn');
       const copyCat = document.getElementById('copyCatalogBtn');
       const qrCat = document.getElementById('qrCatalogBtn');
-      if (!btn) return;
-      btn.classList.toggle('active-owner', ownerMode);
-      btn.textContent = ownerMode ? 'إخفاء أدوات المالك' : 'أدوات صاحب المحل';
-      copyCat.classList.toggle('hidden', !ownerMode);
-      qrCat.classList.toggle('hidden', !ownerMode);
+      if (btn) {
+        btn.classList.toggle('active-owner', ownerMode);
+        btn.textContent = ownerMode ? 'إخفاء أدوات المالك' : 'أدوات صاحب المحل';
+      }
+      copyCat?.classList.toggle('hidden', !ownerMode);
+      qrCat?.classList.toggle('hidden', !ownerMode);
       document.querySelectorAll('.owner-actions').forEach(el => el.classList.toggle('hidden', !ownerMode));
     }
 
@@ -311,6 +317,21 @@
       return d;
     }
 
+    function getPrimaryWhatsapp(data) {
+      const ps = data?.PROGRAMSITTING || data?.program_sitting || {};
+      const phones = [ps.phone1 || ps.PHONE1, ps.phone2 || ps.PHONE2].map(cleanPhone).filter(Boolean);
+      return phones[0] || '';
+    }
+
+    function updateWhatsappOrderLink(item, price, unit, currency) {
+      const btn = document.getElementById('waOrderBtn');
+      const wa = getPrimaryWhatsapp(storeDataCache);
+      if (!btn || !wa || !item) return;
+      const msg = `مرحبًا، أرغب في الاستفسار عن:\n• الصنف: ${item.name || ''}\n• الكود: ${item.qr_code || ''}\n• الوحدة: ${unit || ''}\n• السعر: ${Number(price || 0).toFixed(2)} ${currency}`;
+      btn.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+      btn.classList.remove('hidden');
+    }
+
     function renderContactInfo(data) {
       const ps = data.PROGRAMSITTING || data.program_sitting || {};
       const addr = (ps.address || ps.ADDRESS || '').toString().trim();
@@ -321,12 +342,10 @@
 
       const bar = document.getElementById('contactBar');
       if (bar) {
-        const btns = phones.map((ph, i) => {
-          const wa = cleanPhone(ph);
-          return `<a class="btn" href="tel:${escapeHtml(ph)}">اتصال ${i + 1}: ${escapeHtml(ph)}</a>` +
-                 (wa ? `<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/${wa}">واتساب ${i + 1}</a>` : '');
-        }).join('');
-        bar.innerHTML = `<span>${addr ? `العنوان: <strong>${escapeHtml(addr)}</strong>` : ''}</span><div class="contact-links">${btns}</div>`;
+        const waMain = cleanPhone(phones[0] || '');
+        const telMain = phones[0] ? `<a class="btn" href="tel:${escapeHtml(phones[0])}">اتصال مباشر</a>` : '';
+        const waBtn = waMain ? `<a class="btn whatsapp" target="_blank" rel="noopener" href="https://wa.me/${waMain}">واتساب المتجر</a>` : '';
+        bar.innerHTML = `<span>${addr ? `العنوان: <strong>${escapeHtml(addr)}</strong>` : ''}</span><div class="contact-links">${telMain}${waBtn}</div>`;
         bar.classList.remove('hidden');
       }
 
@@ -349,7 +368,7 @@
         return { kind: 'out', label: raw || 'نفذ' };
       }
       if (norm.includes('أوشك') || norm.includes('اوشك') || norm.includes('low') || norm.includes('warn')) {
-        return { kind: 'warn', label: raw || 'أوشك على الانتهاء' };
+        return { kind: 'warn', label: raw || 'كمية محدودة' };
       }
       if (raw) {
         return { kind: 'ok', label: raw };
@@ -449,6 +468,7 @@
       document.getElementById('pPrice').textContent = Number(price || 0).toFixed(2);
       document.getElementById('pCur').textContent = currency;
       document.getElementById('pUnit').textContent = unit || '—';
+      if (currentItem) updateWhatsappOrderLink(currentItem, price, unit, currency);
     }
 
     function renderSingle(data, rawCode) {
@@ -466,11 +486,11 @@
         document.getElementById('pPrice').textContent = '—';
         document.getElementById('pStockBadge').classList.add('hidden');
         document.getElementById('tiersWrap').classList.add('hidden');
-        document.getElementById('qrFooter').classList.add('hidden');
         document.getElementById('copyBtn').classList.add('hidden');
         document.getElementById('dlBtn').classList.add('hidden');
         document.title = `غير موجود — ${storeName}`;
         renderContactInfo(data);
+        syncOwnerUI();
         return;
       }
 
@@ -517,13 +537,16 @@
       }
 
       const extra = [
-        `الحالة: ${stockMeta.label}`,
         item.colors ? `الألوان: ${item.colors}` : '',
         item.note ? `ملاحظات: ${item.note}` : ''
       ].filter(Boolean);
       const noteBox = document.getElementById('noteBox');
-      noteBox.innerHTML = extra.map(x => `<div><strong>•</strong> ${escapeHtml(x)}</div>`).join('');
-      noteBox.classList.remove('hidden');
+      if (extra.length) {
+        noteBox.innerHTML = extra.map(x => `<div><strong>•</strong> ${escapeHtml(x)}</div>`).join('');
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
 
       const wrap = document.getElementById('thumbWrap');
       const img = document.getElementById('pImg');
@@ -537,6 +560,7 @@
 
       renderContactInfo(data);
       renderQrCanvas(currentUrl);
+      syncOwnerUI();
     }
 
     function renderCatalog(data) {
@@ -590,8 +614,8 @@
           const safeCode = escapeHtml(it.qr_code || '');
 
           const mediaHtml = it.image_url
-            ? `<img src="${escapeHtml(it.image_url)}" alt="${escapeHtml(it.name || '')}" onerror="this.style.display='none'" />`
-            : `<div class="p-placeholder">${escapeHtml((it.name || 'A').slice(0, 1))}</div>`;
+            ? `<img src="${escapeHtml(it.image_url)}" alt="${escapeHtml(it.name || '')}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" /><div class="p-placeholder" style="display:none;">${escapeHtml(it.category || 'صورة غير متاحة')}</div>`
+            : `<div class="p-placeholder">${escapeHtml(it.category || 'صورة غير متاحة')}</div>`;
 
           return `
             <article class="p-card">
@@ -611,7 +635,7 @@
                 </div>
                 <div class="p-actions">
                   <a class="btn primary" href="?code=${encodeURIComponent(it.qr_code || '')}">فتح البطاقة</a>
-                  <button class="btn" type="button" onclick="openQrModalByCode('${safeCode}')">QR</button>
+                  <button class="btn owner-only" type="button" onclick="openQrModalByCode('${safeCode}')">QR</button>
                 </div>
                 <div class="owner-actions ${ownerMode ? '' : 'hidden'}">
                   <button class="mini-btn" type="button" onclick="copyText(itemUrl('${safeCode}'),'تم نسخ رابط الصنف')">نسخ الرابط</button>
@@ -638,6 +662,7 @@
           const r = await fetch(`${file}?v=${Date.now()}`, { cache: 'no-store' });
           if (!r.ok) continue;
           const data = await r.json();
+          storeDataCache = data;
           const rawCode = urlParams.get('code');
           if (rawCode) renderSingle(data, rawCode);
           else renderCatalog(data);
@@ -647,7 +672,7 @@
       document.getElementById('qrStage').classList.remove('hidden');
       document.getElementById('storeBadge').textContent = FALLBACK_STORE;
       document.getElementById('pName').textContent = 'تعذر تحميل بيانات الصنف';
-      document.getElementById('qrFooter').classList.add('hidden');
+      syncOwnerUI();
     }
 
     loadCatalog();
