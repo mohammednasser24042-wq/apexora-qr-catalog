@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-12-24T18:31:19",
-  "store": "معرض مشمش للادوات الصحية",
-  "PROGRAMSITTING": {"store_name": "معرض مشمش للادوات الصحية", "phone1": "01026048135", "phone2": "01026048135", "address": "جنوب سيناء - الطور", "currency": "ج.م"},
+  "exported_at": "2026-12-24T18:39:51",
+  "store": "معرض زين للسيراميك و ابو روضه",
+  "PROGRAMSITTING": {"store_name": "معرض زين للسيراميك و ابو روضه", "phone1": "01026048135", "phone2": "01026048135", "address": "جنوب سيناء - الطور", "currency": "ج.م"},
   "items": [
     {"qr_code": "APXQR-002582", "token": "4R9SR2RAERQBJU7PCZFEBYZG", "name": "لشبونه غامق 30*60 روندي 1", "category": "سيراميك", "unit": "متر مربع", "price": 301.00, "prices": [{"unit": "متر مربع", "price": 301.00, "currency": "ج.م"}, {"unit": "كرتونه", "price": 388.00, "currency": "ج.م"}], "currency": "ج.م", "stock_status": "متوفر", "colors": "", "note": "", "image_url": ""},
     {"qr_code": "APXQR-002584", "token": "5VCA3YQJQ8PQYABNY22R4NE9", "name": "كوع لحام 20 ملي ابوغالي", "category": "أدوات صحيه أبو غالي بولي", "unit": "قطعة", "price": 13.70, "prices": [{"unit": "قطعة", "price": 13.70, "currency": "ج.م"}], "currency": "ج.م", "stock_status": "أوشك على الانتهاء", "colors": "", "note": "", "image_url": ""},
