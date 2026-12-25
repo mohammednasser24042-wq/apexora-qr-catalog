@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-12-25T14:00:01",
-  "store": "معرض مشمش",
-  "PROGRAMSITTING": {"store_name": "معرض مشمش", "phone1": "01026048135", "phone2": "01026048135", "address": "جنوب سيناء - الطور", "currency": "ج.م"},
+  "exported_at": "2026-12-25T14:03:19",
+  "store": "مجمع الفيروز الطبي",
+  "PROGRAMSITTING": {"store_name": "مجمع الفيروز الطبي", "phone1": "01011131591", "phone2": "", "address": "جنوب سيناء - الطور", "currency": "ج.م"},
   "items": [
     {"qr_code": "APXQR-003339", "token": "KMGCD9R9HDAE3V9ZZD6FGLQ9", "name": "سرنجه 5 سم", "category": "سرنجات", "unit": "قطعة", "price": 1.00, "prices": [{"unit": "قطعة", "price": 1.00, "currency": "ج.م"}], "currency": "ج.م", "stock_status": "متوفر", "colors": "", "note": "", "image_url": ""},
     {"qr_code": "APXQR-003340", "token": "MSLUP7QHSU9THBDYMFST9B52", "name": "سرنجه انسولين", "category": "سرنجات", "unit": "قطعة", "price": 1.00, "prices": [{"unit": "قطعة", "price": 1.00, "currency": "ج.م"}], "currency": "ج.م", "stock_status": "متوفر", "colors": "", "note": "", "image_url": ""},
