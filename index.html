@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=13" />
+  <link rel="stylesheet" href="./styles.css?v=14" />
 </head>
 <body>
   <!-- بطاقة صنف مفردة (وضع QR) -->
@@ -122,7 +122,7 @@
           <span>سلة الطلب</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
-        <button class="btn" id="ownerToggleBtn" type="button" onclick="toggleOwnerMode()">أدوات صاحب المحل</button>
+        <button class="btn owner-only" id="ownerToggleBtn" type="button" onclick="exitOwnerMode()">خروج من وضع المالك</button>
         <button class="btn hidden owner-only" id="copyCatalogBtn" type="button" onclick="copyCatalogUrl()">نسخ رابط المتجر</button>
         <button class="btn hidden owner-only" id="qrCatalogBtn" type="button" onclick="openCatalogQrModal()">QR المتجر</button>
         <button class="btn" type="button" onclick="toggleTheme()">تبديل المظهر</button>
@@ -269,7 +269,14 @@
     document.documentElement.setAttribute('data-theme', themeSaved);
 
     const urlParams = new URLSearchParams(window.location.search);
-    let ownerMode = urlParams.get('owner') === '1' || localStorage.getItem('apx_owner') === '1';
+    let ownerMode = urlParams.get('owner') === '1';
+    if (urlParams.get('owner') === '0') {
+      localStorage.removeItem('apx_owner');
+      ownerMode = false;
+    } else if (!ownerMode && localStorage.getItem('apx_owner') === '1') {
+      ownerMode = true;
+    }
+
     let catalogItems = [];
     let storeDataCache = null;
     let modalTargetUrl = '';
@@ -296,23 +303,18 @@
       document.body.classList.toggle('owner-mode', ownerMode);
       document.documentElement.setAttribute('data-owner', ownerMode ? '1' : '0');
 
-      const btn = document.getElementById('ownerToggleBtn');
       const copyCat = document.getElementById('copyCatalogBtn');
       const qrCat = document.getElementById('qrCatalogBtn');
-      if (btn) {
-        btn.classList.toggle('active-owner', ownerMode);
-        btn.textContent = ownerMode ? 'إخفاء أدوات المالك' : 'أدوات صاحب المحل';
-      }
       copyCat?.classList.toggle('hidden', !ownerMode);
       qrCat?.classList.toggle('hidden', !ownerMode);
       document.querySelectorAll('.owner-actions').forEach(el => el.classList.toggle('hidden', !ownerMode));
     }
 
-    function toggleOwnerMode() {
-      ownerMode = !ownerMode;
-      localStorage.setItem('apx_owner', ownerMode ? '1' : '0');
+    function exitOwnerMode() {
+      ownerMode = false;
+      localStorage.removeItem('apx_owner');
       syncOwnerUI();
-      toast(ownerMode ? 'تم تفعيل أدوات صاحب المحل' : 'تم إخفاء أدوات صاحب المحل');
+      toast('تم إغلاق وضع المالك');
     }
 
     function filterByStock(val) {
