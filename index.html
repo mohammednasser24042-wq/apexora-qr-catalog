@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <!-- بطاقة صنف مفردة (وضع QR) -->
@@ -738,7 +738,7 @@
                 <div class="p-actions">
                   <button class="btn cart-add" type="button" onclick="addToCart('${safeCode}')">+ أضف للطلب</button>
                   <a class="btn primary" href="?code=${encodeURIComponent(it.qr_code || '')}">التفاصيل</a>
-                  <button class="btn owner-only" type="button" onclick="openQrModalByCode('${safeCode}')">QR</button>
+                  <button class="btn owner-only owner-qr" type="button" onclick="openQrModalByCode('${safeCode}')">QR</button>
                 </div>
                 <div class="owner-actions ${ownerMode ? '' : 'hidden'}">
                   <button class="mini-btn" type="button" onclick="copyText(itemUrl('${safeCode}'),'تم نسخ رابط الصنف')">نسخ الرابط</button>
