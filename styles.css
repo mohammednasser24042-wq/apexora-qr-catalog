@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Apexora Storefront — Modern Editorial Commerce v13
+   Apexora Storefront — Modern Editorial Commerce v14
    ========================================================================== */
 
 :root {
@@ -72,6 +72,7 @@ body {
 .hidden { display: none !important; }
 .owner-only { display: none !important; }
 body.owner-mode .owner-only, html[data-owner="1"] .owner-only { display: initial !important; }
+body.owner-mode .owner-only.btn, html[data-owner="1"] .owner-only.btn { display: inline-flex !important; }
 body.owner-mode .owner-only.flex-row, html[data-owner="1"] .owner-only.flex-row { display: flex !important; }
 body.owner-mode .owner-only.grid-row, html[data-owner="1"] .owner-only.grid-row { display: grid !important; }
 
@@ -216,7 +217,6 @@ body.owner-mode .owner-only.grid-row, html[data-owner="1"] .owner-only.grid-row 
 .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
 .btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); border-color: transparent; color: #fff; }
 .btn.whatsapp { background: linear-gradient(135deg, #16a34a, #22c55e); border-color: transparent; color: #fff; }
-.btn.active-owner { background: var(--text); color: var(--card-solid); border-color: transparent; }
 
 /* Single QR Card */
 .qr-stage { min-height: calc(100vh - 96px); display: flex; align-items: center; justify-content: center; }
