@@ -7,33 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
-  <!-- شريط علوي موحّد للمتجر -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand-chip" href="./" aria-label="العودة إلى المتجر">
-        <span class="brand-mark">A</span>
-        <span class="brand-text">
-          <strong id="topBrandTitle">Apexora Store</strong>
-          <small id="topBrandSub">كتالوج رقمي ذكي</small>
-        </span>
-      </a>
-
-      <div class="topbar-actions">
-        <button class="pill-btn" id="ownerToggleBtn" type="button" onclick="toggleOwnerMode()">أدوات المالك</button>
-        <button class="pill-btn hidden owner-only" id="copyCatalogBtn" type="button" onclick="copyCatalogUrl()">نسخ الرابط</button>
-        <button class="pill-btn hidden owner-only" id="qrCatalogBtn" type="button" onclick="openCatalogQrModal()">QR المتجر</button>
-        <button class="pill-btn ghost" type="button" onclick="toggleTheme()" aria-label="تبديل المظهر">
-          <span id="themeIcon">◐</span>
-          <span>المظهر</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- بطاقة صنف مفردة (وضع QR) -->
   <main id="qrStage" class="qr-stage hidden">
     <article class="card">
       <header class="hero">
@@ -70,7 +46,7 @@
         <div class="price-card">
           <div>
             <span class="price-lbl">سعر البيع</span>
-            <div class="price-sub" id="pUnitHint">اختر الوحدة المناسبة</div>
+            <div class="price-sub" id="pUnitHint">سعر الصنف الحالي</div>
           </div>
           <div class="price-display">
             <span class="price-num" id="pPrice">—</span>
@@ -126,9 +102,8 @@
     </article>
   </main>
 
-  <!-- كتالوج المتجر -->
   <section id="catalogStage" class="catalog hidden">
-    <div class="cat-hero">
+    <div class="cat-top">
       <div class="cat-brand">
         <div class="cat-mark">A</div>
         <div>
@@ -136,46 +111,42 @@
           <p id="catStats">جاري التحميل...</p>
         </div>
       </div>
-
-      <div class="cat-actions-legacy hidden">
-        <span id="stTotal">0</span><span id="stOk">0</span><span id="stWarn">0</span><span id="stOut">0</span>
+      <div class="cat-actions">
+        <button class="btn" id="ownerToggleBtn" type="button" onclick="toggleOwnerMode()">أدوات صاحب المحل</button>
+        <button class="btn hidden owner-only" id="copyCatalogBtn" type="button" onclick="copyCatalogUrl()">نسخ رابط المتجر</button>
+        <button class="btn hidden owner-only" id="qrCatalogBtn" type="button" onclick="openCatalogQrModal()">QR المتجر</button>
+        <button class="btn" type="button" onclick="toggleTheme()">تبديل المظهر</button>
       </div>
     </div>
 
-    <!-- شريط الإحصائيات التفاعلي للمالك -->
     <section class="stats-grid owner-only grid-row" id="ownerStats">
-      <button class="stat-card" type="button" onclick="filterByStock('')">
+      <div class="stat-card" role="button" tabindex="0" onclick="filterByStock('')">
         <div class="stat-lbl">إجمالي المنتجات</div>
-        <div class="stat-val" id="stTotalView">0</div>
-      </button>
-      <button class="stat-card" type="button" onclick="filterByStock('ok')">
+        <div class="stat-val" id="stTotal">0</div>
+      </div>
+      <div class="stat-card" role="button" tabindex="0" onclick="filterByStock('ok')">
         <div class="stat-lbl">متوفر</div>
-        <div class="stat-val" id="stOkView" style="color:var(--ok-fg);">0</div>
-      </button>
-      <button class="stat-card" type="button" onclick="filterByStock('warn')">
+        <div class="stat-val" id="stOk" style="color:var(--ok-fg);">0</div>
+      </div>
+      <div class="stat-card" role="button" tabindex="0" onclick="filterByStock('warn')">
         <div class="stat-lbl">أوشك على الانتهاء</div>
-        <div class="stat-val" id="stWarnView" style="color:var(--warn-fg);">0</div>
-      </button>
-      <button class="stat-card" type="button" onclick="filterByStock('out')">
+        <div class="stat-val" id="stWarn" style="color:var(--warn-fg);">0</div>
+      </div>
+      <div class="stat-card" role="button" tabindex="0" onclick="filterByStock('out')">
         <div class="stat-lbl">نفذ</div>
-        <div class="stat-val" id="stOutView" style="color:var(--out-fg);">0</div>
-      </button>
+        <div class="stat-val" id="stOut" style="color:var(--out-fg);">0</div>
+      </div>
     </section>
 
-    <!-- شريط البحث والفلاتر -->
-    <div class="filters-shell">
-      <div class="filters">
-        <div class="search-wrap">
-          <input id="q" type="search" placeholder="ابحث بالكود أو اسم الصنف..." autocomplete="off" />
-        </div>
-        <select id="cat"><option value="">كل الفئات</option></select>
-        <select id="stockFilter">
-          <option value="">كل الحالات</option>
-          <option value="ok">متوفر</option>
-          <option value="warn">أوشك على الانتهاء</option>
-          <option value="out">نفذ</option>
-        </select>
-      </div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="ابحث بالكود أو اسم الصنف..." autocomplete="off" />
+      <select id="cat"><option value="">كل الفئات</option></select>
+      <select id="stockFilter">
+        <option value="">كل الحالات</option>
+        <option value="ok">متوفر</option>
+        <option value="warn">أوشك على الانتهاء</option>
+        <option value="out">نفذ</option>
+      </select>
     </div>
 
     <div id="contactBar" class="contact-bar hidden"></div>
@@ -239,12 +210,6 @@
     let modalFileName = 'apexora-qr.png';
     let drawCatalogFn = null;
 
-    function syncThemeIcon() {
-      const icon = document.getElementById('themeIcon');
-      if (icon) icon.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '◐';
-    }
-    syncThemeIcon();
-
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -257,7 +222,6 @@
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('apx_theme', next);
-      syncThemeIcon();
     }
 
     function syncOwnerUI() {
@@ -269,7 +233,7 @@
       const qrCat = document.getElementById('qrCatalogBtn');
       if (btn) {
         btn.classList.toggle('active-owner', ownerMode);
-        btn.textContent = ownerMode ? 'إخفاء أدوات المالك' : 'أدوات المالك';
+        btn.textContent = ownerMode ? 'إخفاء أدوات المالك' : 'أدوات صاحب المحل';
       }
       copyCat?.classList.toggle('hidden', !ownerMode);
       qrCat?.classList.toggle('hidden', !ownerMode);
@@ -552,7 +516,7 @@
       document.getElementById('pPrice').textContent = Number(price || 0).toFixed(2);
       document.getElementById('pCur').textContent = currency;
       document.getElementById('pUnit').textContent = unit || '—';
-      document.getElementById('pUnitHint').textContent = unit ? `الوحدة الحالية: ${unit}` : 'سعر الصنف';
+      document.getElementById('pUnitHint').textContent = unit ? `الوحدة الحالية: ${unit}` : 'سعر الصنف الحالي';
       if (currentItem) updateWhatsappOrderLink(currentItem, price, unit, currency);
     }
 
@@ -560,7 +524,6 @@
       document.getElementById('qrStage').classList.remove('hidden');
       const storeName = extractStore(data);
       document.getElementById('storeBadge').textContent = storeName;
-      document.getElementById('topBrandTitle').textContent = storeName;
 
       const items = Array.isArray(data.items) ? data.items : [];
       const code = normalizeCode(rawCode);
@@ -655,7 +618,6 @@
       const items = Array.isArray(data.items) ? data.items : [];
       catalogItems = items;
       document.getElementById('catTitle').textContent = storeName;
-      document.getElementById('topBrandTitle').textContent = storeName;
       document.title = `${storeName} — جميع المنتجات`;
 
       let ok = 0, warn = 0, out = 0;
@@ -667,11 +629,6 @@
       document.getElementById('stOk').textContent = ok;
       document.getElementById('stWarn').textContent = warn;
       document.getElementById('stOut').textContent = out;
-
-      document.getElementById('stTotalView').textContent = items.length;
-      document.getElementById('stOkView').textContent = ok;
-      document.getElementById('stWarnView').textContent = warn;
-      document.getElementById('stOutView').textContent = out;
 
       const qEl = document.getElementById('q');
       const catEl = document.getElementById('cat');
@@ -697,7 +654,6 @@
                  (!q || String(it.qr_code || '').toLowerCase().includes(q) || String(it.name || '').toLowerCase().includes(q));
         });
         statsEl.textContent = `عرض ${list.length} من ${items.length} صنف`;
-        document.getElementById('topBrandSub').textContent = `${list.length} صنف متاح`;
 
         gridEl.innerHTML = list.map((it, idx) => {
           const meta = resolveStockMeta(it);
@@ -710,10 +666,10 @@
           const safeImg = escapeHtml(it.image_url || '');
 
           const mediaHtml = it.image_url
-            ? `<img src="${safeImg}" alt="${safeName}" loading="lazy" onclick="openLightbox('${safeImg}','${safeName}')" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="p-placeholder" style="display:none;"><span class="p-glyph">${escapeHtml((it.category || 'A').slice(0, 2))}</span><span>${escapeHtml(it.category || 'بدون صورة')}</span></div>`
-            : `<div class="p-placeholder"><span class="p-glyph">${escapeHtml((it.category || 'A').slice(0, 2))}</span><span>${escapeHtml(it.category || 'بدون صورة')}</span></div>`;
+            ? `<img src="${safeImg}" alt="${safeName}" loading="lazy" onclick="openLightbox('${safeImg}','${safeName}')" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" /><div class="p-placeholder" style="display:none;">${escapeHtml(it.category || 'صورة غير متاحة')}</div>`
+            : `<div class="p-placeholder">${escapeHtml(it.category || 'صورة غير متاحة')}</div>`;
 
-          const tiersChips = tiers.length > 1
+          const tiersHtml = tiers.length > 1
             ? `<div class="p-tiers">${tiers.map((t, ti) => `<button type="button" class="p-tier ${ti === 0 ? 'is-active' : ''}" onclick="selectCardTier(${idx}, ${Number(t.price || 0)}, '${escapeHtml(t.unit || it.unit || '')}', '${escapeHtml(t.currency || cur)}', this)">${escapeHtml(t.unit || 'وحدة')}</button>`).join('')}</div>`
             : '';
 
@@ -721,7 +677,7 @@
             <article class="p-card">
               <div class="p-media">
                 ${mediaHtml}
-                <span class="pill-status is-${meta.kind}"><i class="dot"></i>${escapeHtml(meta.label)}</span>
+                <span class="pill-status is-${meta.kind}">${escapeHtml(meta.label)}</span>
               </div>
               <div class="p-body">
                 <div class="p-top">
@@ -729,7 +685,7 @@
                   <span class="p-cat">${escapeHtml(it.category || 'عام')}</span>
                 </div>
                 <h2 class="p-title">${safeName}</h2>
-                ${tiersChips}
+                ${tiersHtml}
                 <div class="p-price-row">
                   <span class="p-price" id="cprice-${idx}">${initPrice.toFixed(2)} <small>${escapeHtml(cur)}</small></span>
                   <span class="p-unit" id="cunit-${idx}">${escapeHtml(initUnit)}</span>
